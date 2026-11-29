@@ -312,8 +312,15 @@ def markdown_to_docx(md_text, is_exam=False):
 
 
 
-def main():
+def render_app():
     st.set_page_config(page_title="配方法與公式解出題機", page_icon="🧮", layout="wide")
+    st.info(
+        "📱 **找不到題目設定？** 手機或窄螢幕請先點網頁左上角的「»」（展開側邊欄）。\n\n"
+        "展開後，選擇題目類型、題目數量與數值範圍，再按「🎲 產生題目」。"
+        "電腦版若已看到左側「⚙️ 題目設定」，可直接操作。\n\n"
+        "💡 調整設定後，請再按一次「產生題目」，才會更新題目；"
+        "Word 匯出按鈕位於題目預覽下方。"
+    )
     st.title("🧮 配方法與公式解出題機")
     st.write("115 學年度・康軒國中數學第三冊・4-2 配方法與公式解")
     st.caption("已核對教材資料庫。依單元觀念隨機產生原創練習題，非教材原題逐字重製；範圍含平方根解法、完全平方式、配方法、公式解與判別式；不含下一節的情境應用問題，僅討論實數解。")
@@ -361,6 +368,12 @@ def main():
         if answer_docx:
             st.download_button("匯出 Word 答案與詳解",answer_docx,"配方法與公式解答案與詳解.docx",
                                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",use_container_width=True)
+
+
+def main():
+    render_app()
+    st.divider()
+    st.caption("© Yuan的康軒國中數學教室")
 
 
 if __name__ == "__main__":
